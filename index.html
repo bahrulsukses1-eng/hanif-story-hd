@@ -121,7 +121,47 @@ $("file").addEventListener("change",e=>{
  status("File siap diproses.");
 });
 
+
 async function loadFFmpeg(){
+  if(ffmpegReady && ffmpeg) return;
+
+  ffmpeg = new FFmpeg();
+  ffmpegReady = false;
+
+  try {
+    status("Mengunduh mesin video HD...");
+
+    const base =
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+
+    const coreURL = await toBlobURL(
+      base + "/ffmpeg-core.js",
+      "text/javascript"
+    );
+
+    const wasmURL = await toBlobURL(
+      base + "/ffmpeg-core.wasm",
+      "application/wasm"
+    );
+
+    await ffmpeg.load({
+      coreURL,
+      wasmURL
+    });
+
+    ffmpegReady = true;
+    status("Mesin video berhasil dimuat!");
+
+  } catch(err) {
+    ffmpegReady = false;
+    ffmpeg = null;
+
+    throw new Error(
+      "Gagal memuat mesin FFmpeg: " + err.message
+    );
+  }
+}
+
  if(ffmpeg)return;
  status("Menyiapkan mesin video HD...");
  ffmpeg=new FFmpeg();
