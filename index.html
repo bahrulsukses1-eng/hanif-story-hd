@@ -216,6 +216,7 @@ $("file").addEventListener("change", e => {
 });
 
 // MESIN VIDEO FFMPEG
+
 async function loadFFmpeg(){
 
  if(ffmpegReady && ffmpeg) return;
@@ -245,16 +246,14 @@ async function loadFFmpeg(){
    "application/wasm"
   );
 
-  const classWorkerURL = await toBlobURL(
-  "https://esm.sh/@ffmpeg/ffmpeg@0.12.10/es2022/worker.js",
-  "text/javascript"
-);
+  const classWorkerURL =
+   new URL("./ffmpeg/worker.js", document.baseURI).href;
 
-await ffmpeg.load({
-  coreURL,
-  wasmURL,
-  classWorkerURL
-});
+  await ffmpeg.load({
+   coreURL,
+   wasmURL,
+   classWorkerURL
+  });
 
   ffmpegReady = true;
   status("Mesin video berhasil dimuat!");
