@@ -6,287 +6,461 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 <title>HANIF STORY HD</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f5f5f5;font-family:Arial,sans-serif}
+body{
+ margin:0;background:#0b1020;color:#f5f5f5;
+ font-family:Arial,sans-serif
+}
 main{max-width:520px;margin:auto;padding:25px 18px}
 header{text-align:center;padding:25px 0}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#e9c875}
+.logo{
+ font-size:27px;font-weight:900;
+ letter-spacing:2px;color:#e9c875
+}
 .sub{color:#9ca3af;font-size:13px;margin-top:8px}
-.card{background:#151d30;border:1px solid #29344b;border-radius:18px;padding:20px;margin:16px 0}
-.upload{border:2px dashed #58647b;border-radius:14px;padding:28px 12px;text-align:center;cursor:pointer}
-.upload strong{display:block;margin:10px 0;color:#e9c875}
+.card{
+ background:#151d30;border:1px solid #29344b;
+ border-radius:18px;padding:20px;margin:16px 0
+}
+.upload{
+ display:block;border:2px dashed #58647b;
+ border-radius:14px;padding:28px 12px;
+ text-align:center;cursor:pointer
+}
+.upload strong{
+ display:block;margin:10px 0;color:#e9c875
+}
 input[type=file]{display:none}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:#d9b65f;color:#111827;font-weight:bold;font-size:15px;cursor:pointer;margin-top:12px}
-button:disabled{opacity:.5}
+button{
+ width:100%;padding:15px;border:0;border-radius:12px;
+ background:#d9b65f;color:#111827;font-weight:bold;
+ font-size:15px;cursor:pointer;margin-top:12px
+}
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#29344b;color:white}
-select{width:100%;padding:13px;background:#0b1020;color:white;border:1px solid #39445b;border-radius:10px;margin-top:8px}
-video,img{width:100%;max-height:430px;object-fit:contain;border-radius:12px;margin-top:15px;background:#050914}
+select{
+ width:100%;padding:13px;background:#0b1020;
+ color:white;border:1px solid #39445b;
+ border-radius:10px;margin-top:8px
+}
+video,img{
+ width:100%;max-height:430px;object-fit:contain;
+ border-radius:12px;margin-top:15px;background:#050914
+}
 #preview:empty{display:none}
-#status{font-size:13px;color:#e9c875;text-align:center;margin:15px 0;white-space:pre-wrap}
+#status{
+ font-size:13px;color:#e9c875;text-align:center;
+ margin:15px 0;white-space:pre-wrap
+}
 #progress{width:100%;accent-color:#d9b65f}
 .small{font-size:12px;color:#9ca3af;line-height:1.6}
-footer{text-align:center;color:#667085;font-size:11px;padding:25px}
+footer{
+ text-align:center;color:#667085;
+ font-size:11px;padding:25px
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
-<div class="logo">HANIF STORY HD</div>
-<div class="sub">YOUR PERSONAL WHATSAPP STORY ENHANCER</div>
+ <div class="logo">HANIF STORY HD</div>
+ <div class="sub">YOUR PERSONAL WHATSAPP STORY ENHANCER</div>
 </header>
 
 <section class="card">
-<h3>01 / Pilih Media</h3>
-<label class="upload" for="file">
-<span style="font-size:35px">☁️</span>
-<strong>UPLOAD FOTO / VIDEO</strong>
-<span class="small">JPG, PNG, WEBP, MP4, MOV</span>
-</label>
-<input id="file" type="file" accept="image/*,video/*">
-<div id="fileinfo" class="small"></div>
-<div id="preview"></div>
+ <h3>01 / Pilih Media</h3>
+
+ <label class="upload" for="file">
+  <span style="font-size:35px">☁️</span>
+  <strong>UPLOAD FOTO / VIDEO</strong>
+  <span class="small">JPG, PNG, WEBP, MP4, MOV</span>
+ </label>
+
+ <input id="file" type="file" accept="image/*,video/*">
+
+ <div id="fileinfo" class="small"></div>
+ <div id="preview"></div>
 </section>
 
 <section class="card">
-<h3>02 / Pengaturan</h3>
-<label class="small">Kualitas hasil</label>
-<select id="quality">
-<option value="high">HD - Kualitas tinggi</option>
-<option value="medium">Standar - Ukuran lebih kecil</option>
-</select>
-<label class="small" style="display:block;margin-top:18px">Format foto</label>
-<select id="format">
-<option value="image/jpeg">JPG</option>
-<option value="image/webp">WEBP</option>
-</select>
-<p class="small">Video diproses menjadi MP4 H.264. Resolusi akan disesuaikan dengan batas HD tanpa memperbesar sumber yang kecil.</p>
-<button id="process" disabled>PROSES MEDIA</button>
-<div id="status">Menunggu file...</div>
-<progress id="progress" value="0" max="100" hidden></progress>
-<button id="download" class="secondary" hidden>DOWNLOAD HASIL</button>
+ <h3>02 / Pengaturan</h3>
+
+ <label class="small">Kualitas hasil</label>
+ <select id="quality">
+  <option value="high">HD - Kualitas tinggi</option>
+  <option value="medium">Standar - Ukuran lebih kecil</option>
+ </select>
+
+ <label class="small" style="display:block;margin-top:18px">
+  Format foto
+ </label>
+ <select id="format">
+  <option value="image/jpeg">JPG</option>
+  <option value="image/webp">WEBP</option>
+ </select>
+
+ <p class="small">
+  Video diproses menjadi MP4 H.264.
+  Resolusi disesuaikan dengan batas HD tanpa memperbesar
+  sumber yang kecil.
+ </p>
+
+ <button id="process" disabled>PROSES MEDIA</button>
+
+ <div id="status">Menunggu file...</div>
+
+ <progress id="progress" value="0" max="100" hidden></progress>
+
+ <button id="download" class="secondary" hidden>
+  DOWNLOAD HASIL
+ </button>
 </section>
 
-<footer>HANIF STORY HD · PERSONAL EDITION<br>Made with care.</footer>
+<footer>
+ HANIF STORY HD · PERSONAL EDITION<br>
+ Made with care.
+</footer>
+
 </main>
 
 <script type="module">
 import { FFmpeg } from
-"https://esm.sh/@ffmpeg/ffmpeg@0.12.10";
+ "https://esm.sh/@ffmpeg/ffmpeg@0.12.10";
+
 import { toBlobURL } from
-"https://esm.sh/@ffmpeg/util@0.12.2";
+ "https://esm.sh/@ffmpeg/util@0.12.2";
 
 const $ = id => document.getElementById(id);
+
 let selected = null;
 let outputURL = null;
+let previewURL = null;
 let ffmpeg = null;
 let ffmpegReady = false;
 let busy = false;
 
-function status(t){$("status").textContent=t}
+function status(message){
+ $("status").textContent = message;
+}
 
+function clearPreview(){
+ if(previewURL){
+  URL.revokeObjectURL(previewURL);
+  previewURL = null;
+ }
+ $("preview").innerHTML = "";
+}
 
-$("file").addEventListener("change",e=>{
- selected=e.target.files[0];
- $("preview").innerHTML="";
- $("fileinfo").textContent="";
- $("download").hidden=true;
- $("progress").hidden=true;
- $("process").disabled=true;
+// PILIH FOTO / VIDEO
+$("file").addEventListener("change", e => {
+ selected = e.target.files[0];
 
- if(outputURL) URL.revokeObjectURL(outputURL);
- outputURL=null;
+ clearPreview();
+
+ $("fileinfo").textContent = "";
+ $("download").hidden = true;
+ $("progress").hidden = true;
+ $("process").disabled = true;
+
+ if(outputURL){
+  URL.revokeObjectURL(outputURL);
+  outputURL = null;
+ }
 
  if(!selected){
   status("Menunggu file...");
   return;
  }
 
- if(selected.size>100*1024*1024){
+ if(selected.size > 100 * 1024 * 1024){
   status("File maksimal 100 MB.");
-  selected=null;
+  selected = null;
+  e.target.value = "";
   return;
  }
 
- const url=URL.createObjectURL(selected);
+ const url = URL.createObjectURL(selected);
+ previewURL = url;
 
  if(selected.type.startsWith("image/")){
-  const img=document.createElement("img");
-  img.src=url;
+  const img = document.createElement("img");
+  img.src = url;
   $("preview").append(img);
+
  }else if(selected.type.startsWith("video/")){
-  const video=document.createElement("video");
-  video.src=url;
-  video.controls=true;
-  video.playsInline=true;
+  const video = document.createElement("video");
+  video.src = url;
+  video.controls = true;
+  video.playsInline = true;
   $("preview").append(video);
+
  }else{
   status("Format file tidak didukung.");
-  selected=null;
+  selected = null;
   URL.revokeObjectURL(url);
+  previewURL = null;
+  e.target.value = "";
   return;
  }
 
- $("fileinfo").textContent=
- selected.name+" · "+(selected.size/1024/1024).toFixed(2)+" MB";
+ $("fileinfo").textContent =
+  selected.name + " · " +
+  (selected.size / 1024 / 1024).toFixed(2) + " MB";
 
- $("process").disabled=false;
+ $("process").disabled = false;
  status("File siap diproses.");
 });
 
-
-
+// MESIN VIDEO FFMPEG
 async function loadFFmpeg(){
-  if(ffmpegReady && ffmpeg) return;
 
+ if(ffmpegReady && ffmpeg) return;
+
+ if(!ffmpeg){
   ffmpeg = new FFmpeg();
-  ffmpegReady = false;
 
-  try {
-    status("Mengunduh mesin video HD...");
+  ffmpeg.on("progress", ({progress}) => {
+   $("progress").value =
+    Math.max(0, Math.min(100, Math.round(progress * 100)));
+  });
+ }
 
-    const base =
-      "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+ status("Mengunduh mesin video HD...");
 
-    const coreURL = await toBlobURL(
-      base + "/ffmpeg-core.js",
-      "text/javascript"
-    );
-
-    const wasmURL = await toBlobURL(
-      base + "/ffmpeg-core.wasm",
-      "application/wasm"
-    );
-
-    await ffmpeg.load({
-      coreURL,
-      wasmURL
-    });
-
-    ffmpegReady = true;
-    status("Mesin video berhasil dimuat!");
-
-  } catch(err) {
-    ffmpegReady = false;
-    ffmpeg = null;
-
-    throw new Error(
-      "Gagal memuat mesin FFmpeg: " + err.message
-    );
-  }
-}
- if(ffmpeg)return;
- status("Menyiapkan mesin video HD...");
- ffmpeg=new FFmpeg();
- ffmpeg.on("progress",({progress})=>{
-  $("progress").value=Math.round(progress*100);
- });
- const base="https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd";
- const coreURL=await toBlobURL(base+"/ffmpeg-core.js","text/javascript");
- const wasmURL=await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm");
- await ffmpeg.load({coreURL,wasmURL});
-}
-
-$("process").addEventListener("click",async()=>{
- if(!selected||busy)return;
- busy=true;
- $("process").disabled=true;
- $("download").hidden=true;
- $("progress").hidden=false;
- $("progress").value=0;
  try{
+  const base =
+   "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+
+  const coreURL = await toBlobURL(
+   base + "/ffmpeg-core.js",
+   "text/javascript"
+  );
+
+  const wasmURL = await toBlobURL(
+   base + "/ffmpeg-core.wasm",
+   "application/wasm"
+  );
+
+  await ffmpeg.load({
+   coreURL,
+   wasmURL
+  });
+
+  ffmpegReady = true;
+  status("Mesin video berhasil dimuat!");
+
+ }catch(err){
+  ffmpegReady = false;
+  ffmpeg = null;
+
+  throw new Error(
+   "Gagal memuat mesin FFmpeg: " +
+   (err.message || String(err))
+  );
+ }
+}
+
+// TOMBOL PROSES
+$("process").addEventListener("click", async () => {
+
+ if(!selected || busy) return;
+
+ busy = true;
+ $("process").disabled = true;
+ $("download").hidden = true;
+ $("progress").hidden = false;
+ $("progress").value = 0;
+
+ try{
+
   if(selected.type.startsWith("image/")){
    await processImage();
-  }else{
+  }else if(selected.type.startsWith("video/")){
    await processVideo();
+  }else{
+   throw new Error("Format media tidak didukung.");
   }
+
  }catch(err){
   console.error(err);
-  status("ERROR: " + (err?.message || String(err)));
+  status("ERROR: " + (err.message || String(err)));
+
  }finally{
-  busy=false;
-  $("process").disabled=!selected;
+  busy = false;
+  $("process").disabled = !selected;
  }
 });
 
+// PROSES FOTO
 async function processImage(){
+
  status("Mengolah foto...");
- const img=new Image();
- const url=URL.createObjectURL(selected);
+
+ const img = new Image();
+ const url = URL.createObjectURL(selected);
+
  try{
-  await new Promise((resolve,reject)=>{
-   img.onload=resolve;
-   img.onerror=reject;
-   img.src=url;
+
+  await new Promise((resolve, reject) => {
+   img.onload = resolve;
+   img.onerror = () => reject(
+    new Error("Gagal membaca foto.")
+   );
+   img.src = url;
   });
-  const scale=Math.min(1,2160/img.width,3840/img.height);
-  const canvas=document.createElement("canvas");
-  canvas.width=Math.max(1,Math.round(img.width*scale));
-  canvas.height=Math.max(1,Math.round(img.height*scale));
-  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-  const quality=$("quality").value==="high"?.96:.85;
-  const blob=await new Promise(resolve=>
-   canvas.toBlob(resolve,$("format").value,quality));
-  if(!blob)throw Error("Foto gagal diproses");
-  showResult(blob,$("format").value==="image/webp"?"hanif-story.webp":"hanif-story.jpg");
+
+  const scale = Math.min(
+   1,
+   2160 / img.width,
+   3840 / img.height
+  );
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = Math.max(
+   1, Math.round(img.width * scale)
+  );
+
+  canvas.height = Math.max(
+   1, Math.round(img.height * scale)
+  );
+
+  const ctx = canvas.getContext("2d");
+
+  if(!ctx) throw new Error("Canvas tidak tersedia.");
+
+  ctx.drawImage(
+   img, 0, 0, canvas.width, canvas.height
+  );
+
+  const quality =
+   $("quality").value === "high" ? 0.96 : 0.85;
+
+  const format = $("format").value;
+
+  const blob = await new Promise(resolve => {
+   canvas.toBlob(resolve, format, quality);
+  });
+
+  if(!blob){
+   throw new Error("Foto gagal diproses.");
+  }
+
+  const filename =
+   format === "image/webp"
+   ? "hanif-story.webp"
+   : "hanif-story.jpg";
+
+  showResult(blob, filename);
+
+  $("progress").value = 100;
   status("Foto selesai diproses!");
-  $("progress").value=100;
- }finally{URL.revokeObjectURL(url)}
+
+ }finally{
+  URL.revokeObjectURL(url);
+ }
 }
 
+// PROSES VIDEO
 async function processVideo(){
+
  await loadFFmpeg();
+
  status("Memproses video. Jangan tutup halaman...");
- const ext=(selected.name.split(".").pop()||"mp4").replace(/[^a-z0-9]/gi,"");
- const input="input."+ext;
- const output="hanif-story.mp4";
- 
-const videoData = await new Promise((resolve, reject) => {
-  const reader = new FileReader();
 
-  reader.onload = () => resolve(
+ const ext = (
+  selected.name.split(".").pop() || "mp4"
+ ).replace(/[^a-z0-9]/gi, "");
+
+ const input = "input." + ext;
+ const output = "hanif-story.mp4";
+
+ try{
+
+  const videoData = await new Promise((resolve, reject) => {
+   const reader = new FileReader();
+
+   reader.onload = () => resolve(
     new Uint8Array(reader.result)
+   );
+
+   reader.onerror = () => reject(
+    new Error("Gagal membaca file video dari galeri.")
+   );
+
+   reader.readAsArrayBuffer(selected);
+  });
+
+  await ffmpeg.writeFile(input, videoData);
+
+  const crf =
+   $("quality").value === "high" ? "20" : "25";
+
+  await ffmpeg.exec([
+   "-i", input,
+   "-vf",
+   "scale='min(1080,iw)':'min(1920,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+   "-c:v", "libx264",
+   "-preset", "ultrafast",
+   "-crf", crf,
+   "-pix_fmt", "yuv420p",
+   "-c:a", "aac",
+   "-b:a", "128k",
+   "-movflags", "+faststart",
+   "-y", output
+  ]);
+
+  const data = await ffmpeg.readFile(output);
+
+  const blob = new Blob(
+   [data],
+   {type:"video/mp4"}
   );
 
-  reader.onerror = () => reject(
-    new Error("Gagal membaca file video dari galeri")
-  );
+  showResult(blob, output);
 
-  reader.readAsArrayBuffer(selected);
-});
+  $("progress").value = 100;
+  status("Video selesai diproses!");
 
-await ffmpeg.writeFile(input, videoData);
+ }finally{
 
- const crf=$("quality").value==="high"?"20":"25";
- await ffmpeg.exec([
-  "-i",input,
-  "-vf","scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2",
-  "-c:v","libx264","-preset","ultrafast",
-  "-crf",crf,"-pix_fmt","yuv420p",
-  "-c:a","aac","-b:a","128k",
-  "-movflags","+faststart",
-  "-y",output
- ]);
- const data=await ffmpeg.readFile(output);
- const blob=new Blob([data.buffer],{type:"video/mp4"});
- showResult(blob,output);
- status("Video selesai diproses!");
- await ffmpeg.deleteFile(input);
- await ffmpeg.deleteFile(output);
+  try{
+   await ffmpeg.deleteFile(input);
+  }catch(e){}
+
+  try{
+   await ffmpeg.deleteFile(output);
+  }catch(e){}
+ }
 }
 
-function showResult(blob,name){
- if(outputURL)URL.revokeObjectURL(outputURL);
- outputURL=URL.createObjectURL(blob);
- $("download").hidden=false;
- $("download").onclick=()=>{
-  const a=document.createElement("a");
-  a.href=outputURL;
-  a.download=name;
+// HASIL DAN DOWNLOAD
+function showResult(blob, name){
+
+ if(outputURL){
+  URL.revokeObjectURL(outputURL);
+ }
+
+ outputURL = URL.createObjectURL(blob);
+
+ $("download").hidden = false;
+
+ $("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = outputURL;
+  a.download = name;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
  };
- $("fileinfo").textContent+=" | Hasil: "+
- (blob.size/1024/1024).toFixed(2)+" MB";
+
+ $("fileinfo").textContent +=
+  " | Hasil: " +
+  (blob.size / 1024 / 1024).toFixed(2) + " MB";
 }
 
 </script>
