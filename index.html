@@ -227,7 +227,23 @@ async function processVideo(){
  const ext=(selected.name.split(".").pop()||"mp4").replace(/[^a-z0-9]/gi,"");
  const input="input."+ext;
  const output="hanif-story.mp4";
- await ffmpeg.writeFile(input,new Uint8Array(await selected.arrayBuffer()));
+ 
+const videoData = await new Promise((resolve, reject) => {
+  const reader = new FileReader();
+
+  reader.onload = () => resolve(
+    new Uint8Array(reader.result)
+  );
+
+  reader.onerror = () => reject(
+    new Error("Gagal membaca file video dari galeri")
+  );
+
+  reader.readAsArrayBuffer(selected);
+});
+
+await ffmpeg.writeFile(input, videoData);
+
  const crf=$("quality").value==="high"?"20":"25";
  await ffmpeg.exec([
   "-i",input,
