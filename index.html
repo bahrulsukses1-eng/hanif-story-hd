@@ -148,7 +148,7 @@ $("process").addEventListener("click",async()=>{
   }
  }catch(err){
   console.error(err);
-  status("Proses gagal. Coba file lain atau gunakan browser terbaru.");
+  status("ERROR: " + (err?.message || String(err)));
  }finally{
   busy=false;
   $("process").disabled=!selected;
