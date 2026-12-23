@@ -245,10 +245,16 @@ async function loadFFmpeg(){
    "application/wasm"
   );
 
-  await ffmpeg.load({
-   coreURL,
-   wasmURL
-  });
+  const classWorkerURL = await toBlobURL(
+  "https://esm.sh/@ffmpeg/ffmpeg@0.12.10/es2022/worker.js",
+  "text/javascript"
+);
+
+await ffmpeg.load({
+  coreURL,
+  wasmURL,
+  classWorkerURL
+});
 
   ffmpegReady = true;
   status("Mesin video berhasil dimuat!");
