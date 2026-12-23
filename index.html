@@ -85,24 +85,31 @@ let busy = false;
 
 function status(t){$("status").textContent=t}
 
+
 $("file").addEventListener("change",e=>{
  selected=e.target.files[0];
  $("preview").innerHTML="";
  $("fileinfo").textContent="";
  $("download").hidden=true;
  $("progress").hidden=true;
- if(outputURL)URL.revokeObjectURL(outputURL);
+ $("process").disabled=true;
+
+ if(outputURL) URL.revokeObjectURL(outputURL);
  outputURL=null;
- if(!selected)return;
+
+ if(!selected){
+  status("Menunggu file...");
+  return;
+ }
+
  if(selected.size>100*1024*1024){
   status("File maksimal 100 MB.");
   selected=null;
-  $("process").disabled=true;
   return;
  }
- $("fileinfo").textContent=
- selected.name+" · "+(selected.size/1024/1024).toFixed(2)+" MB";
+
  const url=URL.createObjectURL(selected);
+
  if(selected.type.startsWith("image/")){
   const img=document.createElement("img");
   img.src=url;
@@ -111,15 +118,22 @@ $("file").addEventListener("change",e=>{
   const video=document.createElement("video");
   video.src=url;
   video.controls=true;
+  video.playsInline=true;
   $("preview").append(video);
  }else{
   status("Format file tidak didukung.");
   selected=null;
+  URL.revokeObjectURL(url);
   return;
  }
+
+ $("fileinfo").textContent=
+ selected.name+" · "+(selected.size/1024/1024).toFixed(2)+" MB";
+
  $("process").disabled=false;
  status("File siap diproses.");
 });
+
 
 
 async function loadFFmpeg(){
@@ -161,7 +175,6 @@ async function loadFFmpeg(){
     );
   }
 }
-
  if(ffmpeg)return;
  status("Menyiapkan mesin video HD...");
  ffmpeg=new FFmpeg();
