@@ -128,11 +128,13 @@ footer{
 </main>
 
 <script type="module">
+
 import { FFmpeg } from
- "https://esm.sh/@ffmpeg/ffmpeg@0.12.10";
+ "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
 
 import { toBlobURL } from
- "https://esm.sh/@ffmpeg/util@0.12.2";
+ "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js";
+
 
 const $ = id => document.getElementById(id);
 
@@ -217,6 +219,9 @@ $("file").addEventListener("change", e => {
 
 // MESIN VIDEO FFMPEG
 
+
+async function loadFFmpeg(){
+
 async function loadFFmpeg(){
 
  if(ffmpegReady && ffmpeg) return;
@@ -228,23 +233,31 @@ async function loadFFmpeg(){
    $("progress").value =
     Math.max(0, Math.min(100, Math.round(progress * 100)));
   });
- }
 
- status("Mengunduh mesin video HD...");
+  ffmpeg.on("log", ({message}) => {
+   console.log("[FFmpeg]", message);
+  });
+ }
 
  try{
   const base =
    "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+
+  status("Mengunduh mesin video HD...");
 
   const coreURL = await toBlobURL(
    base + "/ffmpeg-core.js",
    "text/javascript"
   );
 
+  status("Mengunduh mesin video HD (WASM)...");
+
   const wasmURL = await toBlobURL(
    base + "/ffmpeg-core.wasm",
    "application/wasm"
   );
+
+  status("Menyiapkan worker video...");
 
   const classWorkerURL =
    new URL("./ffmpeg/worker.js", document.baseURI).href;
@@ -260,7 +273,14 @@ async function loadFFmpeg(){
 
  }catch(err){
   ffmpegReady = false;
+
+  if(ffmpeg){
+   try{ ffmpeg.terminate(); }catch(e){}
+  }
+
   ffmpeg = null;
+
+  console.error("FFmpeg loading error:", err);
 
   throw new Error(
    "Gagal memuat mesin FFmpeg: " +
@@ -268,6 +288,8 @@ async function loadFFmpeg(){
   );
  }
 }
+
+
 
 // TOMBOL PROSES
 $("process").addEventListener("click", async () => {
