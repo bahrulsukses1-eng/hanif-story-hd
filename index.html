@@ -80,6 +80,7 @@ const $ = id => document.getElementById(id);
 let selected = null;
 let outputURL = null;
 let ffmpeg = null;
+let ffmpegReady = false;
 let busy = false;
 
 function status(t){$("status").textContent=t}
